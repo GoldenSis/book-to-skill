@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- **Every action pinned to a SHA with a version comment** — ten `uses:` lines were already
+  SHA-pinned but carried no version comment, so Dependabot could not recognise the pin and
+  never proposed an update; three more (`actions/checkout` in `codeql.yml`, both
+  `github/codeql-action` steps) were on floating tags a compromise upstream would move.
+  `github/codeql-action` is pinned to **v4.37.7 rather than the current v4.37.9**: 4.37.9
+  shipped 2026-08-26 and sits inside the 7-day window that lets a bad release be caught and
+  yanked before this repo adopts it. Verified with `actionlint` and
+  `pinact -check -verify-comment -min-age 7 -verify-min-age`.
+
 ### Fixed
 - **CJK-aware token estimate** — `estimate_tokens` now counts CJK codepoints
   directly (against `CJK_CHARS_PER_TOKEN`) instead of whitespace-delimited words,
